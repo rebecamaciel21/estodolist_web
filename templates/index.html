@@ -53,11 +53,18 @@
                 </span>
             </div>
         </div>
-            {# botões aqui #}
-        </li>
-        {# lista vazia aqui #}
-        {% endfor %}
-    </ul>
+    </li>
+    {% else %}
+    <li class="bg-white rounded-xl shadow p-6 text-center text-slate-500">
+      Nenhuma tarefa por aqui. Que tal adicionar a primeira?
+    </li>
+    {% endfor %}
+</ul>
+
+<p class="mt-4 text-sm text-slate-500">
+    {{ tarefas | selectattr("status", "equalto", "Pendente") | list | length }}
+    tarefas pendentes
+</p>
     {# contador aqui #}
 </main>
 {% endblock %}
