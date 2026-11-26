@@ -1,6 +1,6 @@
 from datetime import date
 from flask import Flask, render_template, request, session, redirect, flash
-from database import consultar_tarefas, inserir_tarefa
+from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, apagar_tarefa)
 
 app = Flask(__name__)
 app.secret_key = "beca"
@@ -91,6 +91,30 @@ def adicionar():
         flash("Tarefa adicionada com sucesso!")
     else:
         flash("Não foi possível salvar. Confira a conexão com o banco.")
+    return redirect("/")
+
+@app.route("/concluir/<int:idtarefa>", methods=["POST"])
+def concluir(idtarefa):
+    tarefa = buscar_tarefa(idtarefa)
+    if tarefa is None or tarefa["status"] == "Concluída":
+        flash("Não há o que concluir nessa tarefa.")
+    elif concluir_tarefa(idtarefa):
+        flash("Tarefa concluída. Bom trabalho!")
+    else:
+        flash("Não foi possível concluir a tarefa.")
+    return redirect("/")
+
+# Passo 7: a rota excluir entra aqui
+@app.route("/excluir/<int:idtarefa>", methods=["GET", "POST"])
+def excluir(idtarefa):
+    tarefa = buscar_tarefa(idtarefa)
+    if tarefa is None:
+        flash ("Tarefa não encontrada.")
+        return redirect("/")
+    if request.method == "GET":
+        return render_template("confirmar_exclusao.html", tarefa=tarefa) 
+    apagar_tarefa(idtarefa)
+    flash("Tarefa excluída.")
     return redirect("/")
 # --------------------------------------------------------------------------------------
 # Tratamento de erro - Código 404
