@@ -22,7 +22,6 @@ def validar_tarefa(nome, descricao, categoria, prazo, prioridade):
         erros.append("Prioridade inválida.")
 
     # validar o prazo aqui
-def validar_tarefa(nome, descricao, categoria, prazo, prioridade):
     try:
         data = date.fromisoformat(prazo)
         if data < date.today():
@@ -86,14 +85,13 @@ def adicionar():
     erros = validar_tarefa(nome_tarefa, descricao, categoria, data_prazo, prioridade)
     if erros:
         return render_template("formulario.html", categorias=CATEGORIAS, dados=request.form, erros=erros)
+    
     #gravar no banco aqui
     if inserir_tarefa(nome_tarefa, descricao, categoria, data_prazo, prioridade):
         flash("Tarefa adicionada com sucesso!")
     else:
         flash("Não foi possível salvar. Confira a conexão com o banco.")
     return redirect("/")
-    
-    
 # --------------------------------------------------------------------------------------
 # Tratamento de erro - Código 404
 @app.errorhandler(404)
