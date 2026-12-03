@@ -59,14 +59,6 @@ def login():
         return redirect("/") # Redireciona para a rota inicial
     else:
         return render_template ("login.html", msgerro ="E-mail ou senha estão incoretos!")
-
-# -------------------------------------------------------------------------------------
-# Rota Logout
-@app.route("/logout")
-def logout():
-    session.clear() # Apaga a lista sessão
-    return redirect("/login")
-
 # -------------------------------------------------------------------------------------
 # Rota que mostra o formulário
 @app.route("/adicionar", methods=["GET", "POST"])
@@ -154,6 +146,7 @@ def editar(idtarefa):
         flash("Não foi possível atualizar a tarefa.")
     return redirect("/")
 
+# Rota Logout ----------------------------------------------------------------------------------------
 @app.route("/logout")
 def logout():
     session.clear()
@@ -164,8 +157,9 @@ def logout():
 @app.before_request
 def proteger_rotas():
     publicas = ("login", "static")
-    if request.endpoint not in publicas and not session.get("logado"):
+    if request.endpoint not in publicas and not session.get("login"):
         return redirect("/login")
+
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
