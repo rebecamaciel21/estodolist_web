@@ -154,6 +154,19 @@ def editar(idtarefa):
         flash("Não foi possível atualizar a tarefa.")
     return redirect("/")
 
+@app.route("/logout")
+def logout():
+    session.clear()
+    flash("Você saiu do sistema.")
+    return redirect("/login")
+
+# Passo 3: proteger as rotas aqui
+@app.before_request
+def proteger_rotas():
+    publicas = ("login", "static")
+    if request.endpoint not in publicas and not session.get("logado"):
+        return redirect("/login")
+
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
     # host='0.0.0.0' Habilita o IP Público
