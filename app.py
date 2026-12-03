@@ -1,6 +1,6 @@
 from datetime import date
 from flask import Flask, render_template, request, session, redirect, flash
-from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa)
+from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa, reabrir_tarefa)
 
 app = Flask(__name__)
 app.secret_key = "beca"
@@ -31,7 +31,8 @@ def validar_tarefa(nome, descricao, categoria, prazo, prioridade, prazo_atual=No
     return erros
 
 #-------------------------------------------------------------------------------
-@app.route("/") # HomePage- Página Inicial
+# HomePage- Página Inicial
+@app.route("/")
 def home():
     if "login" not in session:
         return redirect("/login")
@@ -85,6 +86,7 @@ def adicionar():
         flash("Não foi possível salvar. Confira a conexão com o banco.")
     return redirect("/")
 
+# Rota concluir tarefa
 @app.route("/concluir/<int:idtarefa>", methods=["POST"])
 def concluir(idtarefa):
     tarefa = buscar_tarefa(idtarefa)
@@ -94,6 +96,20 @@ def concluir(idtarefa):
         flash("Tarefa concluída. Bom trabalho!")
     else:
         flash("Não foi possível concluir a tarefa.")
+    return redirect("/")
+
+#Rota Reabrir tarefa - DESAFIO
+@app.route("/reabrir/<int:idtarefa>", methods=["POST"])
+def reabrir(idtarefa):
+    tarefa = buscar_tarefa(idtarefa)
+
+    if tarefa is None or tarefa["status"] != "Concluída":
+        flash("Não há o que reabrir nessa tarefa.")
+    elif reabrir_tarefa(idtarefa):
+        flash("Tarefa reaberta!")
+    else:
+        flash("Não foi possível reabrir a tarefa.")
+
     return redirect("/")
 
 # Passo 7: a rota excluir entra aqui

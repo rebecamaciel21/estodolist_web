@@ -180,4 +180,24 @@ def buscar_tarefa(idtarefa):
     finally:
         cursor.close()
         conexao.close()
-        
+
+#----------------------------------------------------------------------------------------------------------------
+#REABRIR TAREFA - DESAFIO
+def reabrir_tarefa(idtarefa):
+    conexao, cursor = conectar()
+
+    sql = """
+        UPDATE tarefa
+        SET status = 'Pendente'
+        WHERE idtarefa = %s
+    """
+
+    cursor.execute(sql, (idtarefa,))
+    conexao.commit()
+
+    sucesso = cursor.rowcount > 0
+
+    cursor.close()
+    conexao.close()
+
+    return sucesso
