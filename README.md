@@ -20,7 +20,7 @@ entender o que é, como rodar e o que foi feito, sem perguntar nada.
 
 # EsToDoList
 
-> \[Uma frase sobre o projeto. Exemplo: Sistema web para organizar tarefas com categoria, prazo e prioridade.]
+\Sistema web para organizar tarefas escolares, permitindo cadastrar, editar, acompanhar prazos e concluir atividades de forma prática e organizada.
 
 <!-- Depois de tirar os prints (veja a seção "Telas"), você pode colocar o print da lista aqui, logo abaixo do título. -->
 
@@ -36,7 +36,7 @@ entender o que é, como rodar e o que foi feito, sem perguntar nada.
 
 <!-- Escreva 3 a 5 linhas com as suas palavras: qual problema o sistema resolve, quem usa e o que dá para fazer nele. Não copie do enunciado. -->
 
-\[Escreva aqui.]
+\O EsToDoList é um sistema desenvolvido para ajudar estudantes a organizarem suas tarefas escolares e acompanharem suas atividades. Nele, é possível cadastrar tarefas com descrição, categoria, prazo e prioridade, além de editar, excluir e concluir atividades. O sistema também permite reabrir tarefas concluídas por engano, facilitando a organização da rotina escolar.
 
 ## Funcionalidades
 
@@ -62,9 +62,8 @@ pasta docs/prints do projeto. Troque os nomes abaixo pelos nomes dos seus
 arquivos. Se a imagem não aparecer no GitHub, confira se o nome do arquivo
 está igualzinho (maiúsculas e minúsculas contam) e se você fez o push da pasta.
 Tire pelo menos: a tela de login, a lista de tarefas e o formulário.
-
+-->
 |Login|Lista de tarefas|
-|-|-|
 |!\[Tela de login](docs/prints/login.png)|!\[Lista de tarefas](docs/prints/lista.png)|
 
 |Nova tarefa|Tarefa concluída e botão Reabrir|
@@ -96,8 +95,8 @@ Tire pelo menos: a tela de login, a lista de tarefas e o formulário.
 **1. Baixe o projeto**
 
 ```
-git clone https://github.com/\[SEU-USUARIO]/\[NOME-DO-REPOSITORIO].git
-cd \[NOME-DO-REPOSITORIO]
+git clone https://github.com/rebecamaciel21/estodolist_web.git
+cd \estodolist_web
 ```
 
 **2. Instale as bibliotecas**
@@ -137,8 +136,11 @@ EsToDoList/
 ├── app.py                 # Rotas do site (o "cérebro")
 ├── database.py            # Funções que conversam com o banco (SQL)
 ├── scriptbd.sql           # Cria o banco e a tabela
-├── static/
+├── static/ 
+│   ├── img
+│   └── ERRO 404.jpg       # Estilos próprios    ├──
 │   └── style.css          # Estilos próprios
+│   
 ├── templates/
 │   ├── base.html          # Molde de todas as páginas
 │   ├── \_mensagens.html    # Mensagens (flash) de aviso
@@ -146,8 +148,14 @@ EsToDoList/
 │   ├── formulario.html    # Cadastrar e editar tarefa
 │   ├── confirmar\_exclusao.html
 │   └── login.html
+│
+├──docs                      
+│   ├── formulario.png        
+│   ├── lista.png          
+│   ├── login.png 
+│   └── reabrir.png
+│            
 └── README.md
-```
 
 ## Rotas do sistema
 
@@ -180,7 +188,7 @@ Tabela `tarefa`:
 
 <!-- Explique com as SUAS palavras. Duas ou três frases em cada item bastam. Não precisa colar o código. -->
 
-**O problema:** \[Por que o botão Reabrir é útil? O que acontecia antes dele?]
+**O problema:** \Antes da criação dessa funcionalidade, quando uma tarefa era concluída, não existia uma opção para voltar seu status para Pendente. Isso poderia causar problemas caso o estudante concluísse uma tarefa por engano ou precisasse realizá-la novamente.
 
 **Como resolvi:**
 
@@ -188,7 +196,7 @@ Tabela `tarefa`:
 * Em `app.py`: \[O que a rota `/reabrir/<id>` confere antes de reabrir? Por que ela aceita só POST?]
 * Em `index.html`: \[Como o botão aparece só nas tarefas concluídas?]
 
-**O que aprendi / maior dificuldade:** \[Escreva aqui.]
+**O que aprendi / maior dificuldade:** \Aprendi a utilizar melhor a integração entre Python, Flask e MySQL, principalmente na atualização de informações no banco de dados. Minha maior dificuldade foi conectar corretamente a rota, a função do banco de dados e o botão da página para que a tarefa pudesse ser reaberta.
 
 ## Limitações conhecidas
 
@@ -196,19 +204,19 @@ Tabela `tarefa`:
 
 * A chave secreta da sessão, a senha do MySQL e o login de teste ainda estão escritos **dentro do código**. Isso é aceitável só no seu computador. Antes de publicar o sistema na internet, esses segredos vão para variáveis de ambiente (assunto da próxima aula).
 * Existe um único usuário de teste; não há cadastro de usuários.
-* \[Outra limitação que você percebeu.]
+* O sistema ainda não possui filtros para pesquisar tarefas por nome ou categoria.
 
 ## Próximos passos
 
 * \[ ] Publicar o sistema na internet (deploy)
 * \[ ] Mover os segredos do código para variáveis de ambiente
-* \[ ] \[Uma ideia sua: filtrar por categoria, ordenar por prazo, buscar por nome...]
+* \[ ] Implementar filtros para pesquisar tarefas por nome ou categoria.
 
 ## Autor(a)
 
 **\Rebeca Rodrigues Cardoso Maciel**
 
-* GitHub: [https://github.com/SEU-USUARIO](https://github.com/SEU-USUARIO)
+* GitHub: [https://github.com/rebecamaciel21/estodolist_web.git]
 * E-mail: \[becamaciel.2111@gmail.com]
 
 <!-- Projeto desenvolvido para fins de estudo na disciplina de Projetos de Software I. -->
